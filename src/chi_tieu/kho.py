@@ -29,8 +29,17 @@ def doc_csv(duong_dan: str | Path) -> list[KhoanChi]:
     csv.DictReader, KhoanChi.tu_dong, try/except DuLieuKhongHopLe.
     """
     # TODO(Khanh)
-    raise NotImplementedError("TODO: viết doc_csv")
-
+    if(not Path(duong_dan).exists()):
+        return list()
+    with open(duong_dan, encoding = "utf-8", newline = "") as f:
+        reader = csv.DictReader(f)
+        valid: list[KhoanChi] = []
+        for row in reader:
+            try:
+                valid.append(KhoanChi.tu_dong(row))
+            except DuLieuKhongHopLe as err:
+                continue
+    return valid
 
 def ghi_csv(duong_dan: str | Path, cac_khoan: Iterable[KhoanChi]) -> None:
     """Ghi đè toàn bộ file: một dòng tiêu đề (COT) rồi mỗi khoản chi một dòng.
@@ -40,7 +49,11 @@ def ghi_csv(duong_dan: str | Path, cac_khoan: Iterable[KhoanChi]) -> None:
     Nhớ newline="": thiếu nó thì trên Windows sẽ có dòng trống xen giữa.
     """
     # TODO(Khanh)
-    raise NotImplementedError("TODO: viết ghi_csv")
+    with open(duong_dan, "w", encoding = "utf-8", newline = "") as f:
+        writer = csv.DictWriter(f,fieldnames = COT)
+        writer.writeheader()
+        for khoan in cac_khoan:
+            writer.writerow(khoan.thanh_dong())
 
 
 def them_khoan_chi(duong_dan: str | Path, khoan: KhoanChi) -> None:
@@ -51,4 +64,12 @@ def them_khoan_chi(duong_dan: str | Path, khoan: KhoanChi) -> None:
     Dòng tiêu đề chỉ được xuất hiện một lần.
     """
     # TODO(Khanh)
-    raise NotImplementedError("TODO: viết them_khoan_chi")
+    if(Path(duong_dan).exists()):
+        with open(duong_dan, "a", encoding = "utf-8", newline = "") as f:
+            writer = csv.DictWriter(f,fieldnames=COT)
+            writer.writerow(khoan.thanh_dong())
+        return
+    with open(duong_dan,"w", encoding = "utf-8", newline = "") as f:
+        writer = csv.DictWriter(f, fieldnames = COT)
+        writer.writeheader()
+        writer.writerow(khoan.thanh_dong())

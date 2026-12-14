@@ -17,8 +17,11 @@ def tong_theo_nhom(cac_khoan: Iterable[KhoanChi]) -> dict[str, int]:
     Gợi ý: tong[nhom] = tong.get(nhom, 0) + so_tien.
     """
     # TODO(Khanh)
-    raise NotImplementedError("TODO: viết tong_theo_nhom")
-
+    tong = dict()
+    for khoan in cac_khoan:
+        nhom = khoan.nhom
+        tong[nhom] = tong.get(nhom, 0) +  khoan.so_tien
+    return tong
 
 def tong_theo_thang(cac_khoan: Iterable[KhoanChi]) -> dict[str, int]:
     """Trả về tổng tiền theo tháng, khóa dạng "YYYY-MM", ví dụ {"2026-12": 271000}.
@@ -27,8 +30,11 @@ def tong_theo_thang(cac_khoan: Iterable[KhoanChi]) -> dict[str, int]:
     Hàm này không có trong 5 test mẫu: tự viết thêm test thứ 6 cho nó.
     """
     # TODO(Khanh)
-    raise NotImplementedError("TODO: viết tong_theo_thang")
-
+    tong: dict[str,int] = []
+    for khoan in cac_khoan:
+        ngay = khoan.ngay.strftime("%Y-%m")
+        tong[ngay] = tong.get(ngay, 0) +  khoan.so_tien
+    return tong
 
 def loc_theo_thang(cac_khoan: Iterable[KhoanChi], thang: str) -> list[KhoanChi]:
     """Trả về các khoản chi thuộc tháng `thang` (dạng "YYYY-MM"), giữ nguyên thứ tự.
@@ -36,4 +42,4 @@ def loc_theo_thang(cac_khoan: Iterable[KhoanChi], thang: str) -> list[KhoanChi]:
     Gợi ý: viết bằng một list comprehension.
     """
     # TODO(Khanh)
-    raise NotImplementedError("TODO: viết loc_theo_thang")
+    return (list(khoan) for khoan in cac_khoan if khoan.ngay.strftime("%Y-%m") == thang)

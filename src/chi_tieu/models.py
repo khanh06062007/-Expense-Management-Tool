@@ -44,8 +44,12 @@ class KhoanChi:
         Gợi ý: str.strip(), str.lower(), isinstance(...).
         """
         # TODO(Khanh): viết phần chuẩn hóa và kiểm tra ở đây.
-        pass
-
+        self.nhom = self.nhom.strip().lower()
+        if(self.nhom == ""):
+            raise DuLieuKhongHopLe("Tên nhóm không hợp lệ")
+        if((not isinstance(self.so_tien,int)) or (self.so_tien <= 0)):
+            raise DuLieuKhongHopLe("Số tiền không hợp lệ")
+        
     @classmethod
     def tu_dong(cls, dong: dict[str, str]) -> KhoanChi:
         """Tạo KhoanChi từ một dòng CSV (dict do csv.DictReader trả về).
@@ -59,8 +63,15 @@ class KhoanChi:
         - Nếu ngày hoặc số tiền không đổi được (ValueError, KeyError, TypeError)
           thì raise DuLieuKhongHopLe (dùng `raise ... from err` để giữ lỗi gốc).
         """
-        # TODO(Khanh)
-        raise NotImplementedError("TODO: viết KhoanChi.tu_dong")
+        # TODO(Khanh) 
+        try:
+            ngay = date.fromisoformat(dong["ngay"])
+            so_tien = int(dong["so_tien"])
+            nhom = dong["nhom"]
+            ghi_chu = ("" if dong["ghi_chu"] == None else dong["ghi_chu"])
+            return KhoanChi(ngay,nhom,so_tien,ghi_chu)
+        except (ValueError,KeyError,TypeError) as err:
+            raise DuLieuKhongHopLe("Dữ liệu không hợp lệ") from err
 
     def thanh_dong(self) -> dict[str, str]:
         """Đổi KhoanChi thành dict để csv.DictWriter ghi ra.
@@ -69,4 +80,9 @@ class KhoanChi:
         thành chuỗi. Khóa của dict phải đúng với COT trong kho.py.
         """
         # TODO(Khanh)
-        raise NotImplementedError("TODO: viết KhoanChi.thanh_dong")
+        dong = dict()
+        dong["ngay"] = self.ngay.strftime("%Y-%m-%d")
+        dong["nhom"] = self.nhom
+        dong["so_tien"] = str(self.so_tien)
+        dong["ghi_chu"] = self.ghi_chu
+        return dong
