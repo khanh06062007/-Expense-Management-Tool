@@ -15,7 +15,7 @@ import pytest
 
 from chi_tieu.kho import doc_csv, ghi_csv, them_khoan_chi
 from chi_tieu.models import DuLieuKhongHopLe, KhoanChi
-from chi_tieu.thong_ke import tong_theo_nhom
+from chi_tieu.thong_ke import tong_theo_nhom,tong_theo_thang
 
 
 # 1. Dataclass tự chuẩn hóa tên nhóm và từ chối số tiền không hợp lệ.
@@ -85,3 +85,14 @@ def test_tong_theo_nhom():
 
     assert tong_theo_nhom(cac_khoan) == {"an uong": 55000, "di lai": 12000}
     assert tong_theo_nhom([]) == {}
+
+# 6. Tổng tiền theo tháng
+def test_tong_theo_thang():
+    cac_khoan = [
+        KhoanChi(date(2026, 3, 14), "di lai", 12000),
+        KhoanChi(date(2026, 4, 15), "an uong", 20000),
+        KhoanChi(date(2026, 4, 14), "an uong", 35000),
+        KhoanChi(date(2026, 12, 15), "an uong", 20000),
+    ]
+    
+    assert tong_theo_thang(cac_khoan) == {"2026-03": 12000, "2026-04": 55000, "2026-12": 20000}

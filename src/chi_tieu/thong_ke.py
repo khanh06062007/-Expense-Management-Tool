@@ -30,7 +30,7 @@ def tong_theo_thang(cac_khoan: Iterable[KhoanChi]) -> dict[str, int]:
     Hàm này không có trong 5 test mẫu: tự viết thêm test thứ 6 cho nó.
     """
     # TODO(Khanh)
-    tong: dict[str,int] = []
+    tong = dict()
     for khoan in cac_khoan:
         ngay = khoan.ngay.strftime("%Y-%m")
         tong[ngay] = tong.get(ngay, 0) +  khoan.so_tien
